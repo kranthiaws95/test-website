@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hole Lotta Love — Donut Shop</title>
+  <meta name="description" content="Small-batch donuts, fried fresh every morning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --dough: #f3dcb8;
+      --choc: #3b2116;
+      --pink: #f27a9c;
+      --pink-dark: #d9577d;
+      --mint: #9fd8c3;
+      --text: #3b2116;
+      --muted: #7a5c4c;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.1; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(59, 33, 22, 0.08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.35rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .logo svg { width: 30px; height: 30px; }
+    .nav ul { list-style: none; display: flex; gap: 28px; }
+    .nav ul a { text-decoration: none; font-weight: 500; }
+    .nav ul a:hover { color: var(--pink-dark); }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 700;
+      background: var(--choc); color: var(--cream);
+      padding: 12px 22px; border-radius: 999px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { background: var(--pink-dark); transform: translateY(-2px); }
+    .btn.alt { background: transparent; color: var(--choc); border: 2px solid var(--choc); }
+    .btn.alt:hover { background: var(--choc); color: var(--cream); }
+
+    /* Hero */
+    .hero { padding: 80px 0 96px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--pink-dark); font-weight: 700; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; margin-bottom: 20px; }
+    .hero h1 em { font-style: italic; color: var(--pink-dark); }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 480px; margin-bottom: 32px; }
+    .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-art { display: flex; justify-content: center; }
+    .hero-art svg { width: 100%; max-width: 420px; animation: spin 40s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .hero-art svg { animation: none; } }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 10px; }
+    .section-head p { color: var(--muted); }
+
+    /* Menu */
+    #menu { background: var(--dough); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--cream); border-radius: var(--radius); padding: 28px 24px;
+      box-shadow: 0 2px 0 rgba(59, 33, 22, 0.08);
+      transition: transform .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card svg { width: 88px; height: 88px; margin-bottom: 16px; }
+    .card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+    .card h3 { font-size: 1.3rem; }
+    .price { font-weight: 700; color: var(--pink-dark); white-space: nowrap; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .tag { display: inline-block; margin-top: 12px; font-size: .78rem; font-weight: 700; background: var(--mint); padding: 3px 10px; border-radius: 999px; }
+
+    /* About */
+    .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .about h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 18px; }
+    .about p { color: var(--muted); margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat { background: var(--choc); color: var(--cream); border-radius: var(--radius); padding: 28px 16px; text-align: center; }
+    .stat strong { display: block; font-family: "Fraunces", serif; font-size: 2.2rem; color: var(--pink); }
+
+    /* Visit */
+    #visit { background: var(--choc); color: var(--cream); }
+    #visit .section-head p { color: var(--dough); }
+    .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .visit-box { border: 1px solid rgba(253, 246, 236, 0.2); border-radius: var(--radius); padding: 28px; }
+    .visit-box h3 { color: var(--pink); margin-bottom: 12px; font-size: 1.25rem; }
+    .visit-box table { width: 100%; border-collapse: collapse; }
+    .visit-box td { padding: 4px 0; }
+    .visit-box td:last-child { text-align: right; }
+
+    footer { padding: 28px 0; text-align: center; font-size: .9rem; color: var(--muted); }
+
+    @media (max-width: 820px) {
+      .nav ul { display: none; }
+      .hero .wrap, .about .wrap { grid-template-columns: 1fr; }
+      .hero-art { order: -1; }
+      .hero-art svg { max-width: 280px; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable donut graphic -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="donut" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="#e2b07a"/>
+        <path fill="currentColor" d="M100 14c30 0 58 14 72 38 10 16 4 22 12 34s-2 26-6 40c-6 18-22 36-44 44-14 6-26-2-36 4s-26 6-40-4C40 160 22 142 18 118c-4-18 6-24 2-38s4-30 18-44C54 22 76 14 100 14z"/>
+        <circle cx="100" cy="100" r="30" fill="#e2b07a"/>
+        <circle cx="100" cy="100" r="24" style="fill: var(--hole, #fdf6ec)"/>
+        <g stroke-width="6" stroke-linecap="round">
+          <line x1="60" y1="50" x2="70" y2="44" stroke="#fff"/>
+          <line x1="140" y1="56" x2="148" y2="66" stroke="#9fd8c3"/>
+          <line x1="48" y1="110" x2="46" y2="122" stroke="#ffd166"/>
+          <line x1="150" y1="120" x2="140" y2="128" stroke="#fff"/>
+          <line x1="96" y1="40" x2="108" y2="42" stroke="#ffd166"/>
+          <line x1="80" y1="156" x2="92" y2="160" stroke="#9fd8c3"/>
+          <line x1="128" y1="150" x2="134" y2="140" stroke="#5aa9e6"/>
+          <line x1="58" y1="78" x2="64" y2="88" stroke="#5aa9e6"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo">
+        <svg style="color:#f27a9c"><use href="#donut"/></svg>
+        Hole Lotta Love
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+      <a href="#visit" class="btn">Order Ahead</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Fried fresh at 5 a.m. every day</p>
+          <h1>Donuts worth <em>waking up</em> for.</h1>
+          <p>Small-batch, hand-cut donuts made from brioche dough we proof overnight. Glazed, filled, sprinkled, and gone by noon.</p>
+          <div class="actions">
+            <a href="#menu" class="btn">See Today's Menu</a>
+            <a href="#visit" class="btn alt">Find Us</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg style="color:#f27a9c" role="img" aria-label="A pink frosted donut with sprinkles"><use href="#donut"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Today's Menu</h2>
+          <p>Rotating flavors, baked daily. When they're gone, they're gone.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="card">
+            <svg style="color:#f8e6c9"><use href="#donut"/></svg>
+            <div class="row"><h3>Classic Glazed</h3><span class="price">$2.50</span></div>
+            <p>Our airy brioche ring in a thin vanilla bean glaze that crackles.</p>
+            <span class="tag">Bestseller</span>
+          </article>
+          <article class="card">
+            <svg style="color:#f27a9c"><use href="#donut"/></svg>
+            <div class="row"><h3>Strawberry Sprinkle</h3><span class="price">$3.25</span></div>
+            <p>Real strawberry frosting and a fistful of rainbow sprinkles.</p>
+          </article>
+          <article class="card">
+            <svg style="color:#5a3222"><use href="#donut"/></svg>
+            <div class="row"><h3>Double Chocolate</h3><span class="price">$3.50</span></div>
+            <p>Cocoa dough, dark chocolate ganache, and flaky sea salt.</p>
+          </article>
+          <article class="card">
+            <svg style="color:#c9a0dc"><use href="#donut"/></svg>
+            <div class="row"><h3>Ube Coconut</h3><span class="price">$3.75</span></div>
+            <p>Purple yam glaze topped with toasted coconut flakes.</p>
+            <span class="tag">Seasonal</span>
+          </article>
+          <article class="card">
+            <svg style="color:#e8a65d"><use href="#donut"/></svg>
+            <div class="row"><h3>Maple Bacon</h3><span class="price">$4.00</span></div>
+            <p>Vermont maple glaze with crispy candied bacon crumbles.</p>
+          </article>
+          <article class="card">
+            <svg style="color:#9fd8c3"><use href="#donut"/></svg>
+            <div class="row"><h3>Mint Chip</h3><span class="price">$3.50</span></div>
+            <p>Fresh mint icing with dark chocolate shavings.</p>
+            <span class="tag">Vegan</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <div>
+          <h2>Started in a home kitchen. Still made by hand.</h2>
+          <p>Hole Lotta Love began as weekend pop-ups at the farmers' market. The line kept getting longer, so we opened a shop.</p>
+          <p>Every donut is still rolled, cut, and dipped by hand using local flour, eggs, and dairy. No mixes, no shortcuts.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>18h</strong>dough proof</div>
+          <div class="stat"><strong>12</strong>flavors a week</div>
+          <div class="stat"><strong>0</strong>day-olds sold</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Come Say Hi</h2>
+          <p>Grab a box for the office. We'll have coffee ready.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="visit-box">
+            <h3>Hours</h3>
+            <table>
+              <tr><td>Mon – Fri</td><td>6 a.m. – 2 p.m.</td></tr>
+              <tr><td>Saturday</td><td>7 a.m. – 3 p.m.</td></tr>
+              <tr><td>Sunday</td><td>7 a.m. – 1 p.m.</td></tr>
+            </table>
+          </div>
+          <div class="visit-box">
+            <h3>Location</h3>
+            <p>123 Sprinkle Street<br>Sweetwater, CA 90210</p>
+          </div>
+          <div class="visit-box">
+            <h3>Order Ahead</h3>
+            <p>Call <a href="tel:+15555550123">(555) 555-0123</a><br>Dozens need 24 hours' notice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Hole Lotta Love Donuts. Made with dough and love.</div>
+  </footer>
+
+</body>
+</html>
